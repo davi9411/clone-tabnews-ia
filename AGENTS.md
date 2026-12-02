@@ -12,9 +12,17 @@ Reimplementação do [TabNews](https://tabnews.com.br) feita para o [curso.dev](
 
 ## Comandos
 
-Os scripts disponíveis estão no `package.json` (`npm run dev`, `npm run build`, `npm start` etc.).
+Os scripts disponíveis estão no `package.json`. Os principais:
+
+- `npm run dev`, `npm run build` e `npm start`: desenvolvimento, build e produção.
+- `npm run lint`: ESLint (lógica do código). `npm run lint:fix` corrige o que for automático.
+- `npm run format`: Prettier reescreve os arquivos. `npm run format:check`: só confere.
+
+Antes de abrir um pull request, rode `npm run lint` e `npm run format:check`; são os mesmos checks que o CI exige.
 
 ## Convenções
 
 - Código, textos da interface e mensagens de commit em **português**.
 - Mensagens de commit no formato `Área: descrição no presente` (ex.: `Site: adiciona a página de login`), com um corpo explicando o porquê.
+- A branch `main` é protegida: todo trabalho vai em branch própria e entra por pull request, só depois que os checks passarem.
+- Nunca contorne os checks (`--no-verify`, desligar regra, editar workflow) só para fazer algo passar. Se uma regra atrapalha de verdade, avise e proponha a mudança.
