@@ -1,0 +1,36 @@
+name: Linting
+
+on: pull_request
+
+# Permissão mínima: o workflow só precisa ler o código.
+permissions:
+  contents: read
+
+env:
+  # O Husky não precisa instalar hooks na máquina do CI.
+  HUSKY: 0
+
+jobs:
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  prettier:
+    name: Prettier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
