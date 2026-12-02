@@ -1,7 +1,8 @@
 import { prefetchDNS } from "react-dom";
 import Confetti from "./confetti";
 
-const API = "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new";
+const API =
+  "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new";
 
 // A página é gerada uma vez e renovada no máximo a cada 60 s, em vez de
 // esperar a API do TabNews a cada acesso. O número pode ter até 1 min de atraso.
