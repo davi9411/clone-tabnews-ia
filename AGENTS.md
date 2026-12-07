@@ -17,8 +17,9 @@ Os scripts disponíveis estão no `package.json`. Os principais:
 - `npm run dev`, `npm run build` e `npm start`: desenvolvimento, build e produção.
 - `npm run lint`: ESLint (lógica do código). `npm run lint:fix` corrige o que for automático.
 - `npm run format`: Prettier reescreve os arquivos. `npm run format:check`: só confere.
+- `npm test`: faz o build, sobe o `next start` na porta 3100 (mude com `TEST_PORT`), roda os testes do Vitest em `tests/` contra o servidor e o desliga no fim.
 
-Antes de abrir um pull request, rode `npm run lint` e `npm run format:check`; são os mesmos checks que o CI exige.
+Antes de abrir um pull request, rode `npm run lint`, `npm run format:check` e `npm test`; são os mesmos checks que o CI exige.
 
 ## Convenções
 
