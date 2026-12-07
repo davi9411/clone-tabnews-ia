@@ -25,9 +25,9 @@ export default async function Home() {
     <main className="construcao">
       <Confetti />
       <h1>
-        Estamos neste exato momento derrubando o TabNews, um lugar na internet
-        para quem trabalha com tecnologia e precisa consumir conteúdos com valor
-        concreto.
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto.
       </h1>
       {total !== null && (
         <p className="total">
