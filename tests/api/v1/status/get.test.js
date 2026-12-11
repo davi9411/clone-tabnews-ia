@@ -35,3 +35,10 @@ describe("GET /api/v1/status", () => {
     expect(opened_connections).toBeLessThanOrEqual(max_connections);
   });
 });
+
+// QUEBRA PROPOSITAL para testar o CI: teste sem nenhum expect.
+describe("GET /api/v1/status sem expect", () => {
+  test("faz a requisição mas não confere nada", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
+});
