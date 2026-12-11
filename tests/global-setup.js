@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createRequire } from "node:module";
+import database from "../infra/database.js";
 
 const require = createRequire(import.meta.url);
 const NEXT_BIN = require.resolve("next/dist/bin/next");
@@ -26,6 +27,25 @@ async function esperarServidor(servidor) {
   throw new Error(`servidor não respondeu em ${BASE_URL} em ${TIMEOUT_MS} ms`);
 }
 
+// O container pode estar de pé antes de o Postgres aceitar conexões, então
+// tenta até uma consulta funcionar.
+async function esperarBanco() {
+  const limite = Date.now() + TIMEOUT_MS;
+  let ultimoErro;
+  while (Date.now() < limite) {
+    try {
+      await database.query("SELECT 1;");
+      return;
+    } catch (erro) {
+      ultimoErro = erro;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  }
+  throw new Error(
+    `banco não respondeu em ${TIMEOUT_MS} ms (rodou "npm run services:up"?): ${ultimoErro?.message}`,
+  );
+}
+
 async function desligar(servidor) {
   if (servidor.exitCode !== null || servidor.signalCode !== null) return;
   const saida = once(servidor, "exit");
@@ -36,6 +56,8 @@ async function desligar(servidor) {
 // Chamado pelo Vitest uma vez antes de todos os testes. A função retornada
 // é o teardown, executado no fim mesmo que algum teste falhe.
 export default async function setup(project) {
+  await esperarBanco();
+
   // Usa o node direto (sem npx) para que o processo morto seja o próprio
   // servidor, e não um wrapper que deixaria o Next órfão.
   const servidor = spawn(
