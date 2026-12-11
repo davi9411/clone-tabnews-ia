@@ -9,10 +9,7 @@ export async function GET() {
 
   const versionResult = await database.query("SHOW server_version;");
   // "19.0 (Debian 19.0-2.pgdg13+1)" vira "19.0".
-  // QUEBRA PROPOSITAL para testar o CI: troca o 19 do banco por 18.
-  const version = versionResult.rows[0].server_version
-    .split(" ")[0]
-    .replace(/^19/, "18");
+  const version = versionResult.rows[0].server_version.split(" ")[0];
 
   const maxConnectionsResult = await database.query("SHOW max_connections;");
   const maxConnections = Number(maxConnectionsResult.rows[0].max_connections);
