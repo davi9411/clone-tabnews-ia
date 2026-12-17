@@ -42,7 +42,8 @@ async function esperarBanco() {
     }
   }
   throw new Error(
-    `banco não respondeu em ${TIMEOUT_MS} ms (rodou "npm run services:up"?): ${ultimoErro?.message}`,
+    // Só o código do erro: a mensagem do pg pode trazer host e usuário.
+    `banco não respondeu em ${TIMEOUT_MS} ms (rodou "npm run services:up"?): ${ultimoErro?.code ?? "sem código"}`,
   );
 }
 
